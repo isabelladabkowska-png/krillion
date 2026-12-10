@@ -59,26 +59,56 @@ li small{display:block;text-align:right;font-family:VT323,monospace;font-size:1.
 #adminBtn{position:fixed;right:0;bottom:env(safe-area-inset-bottom,0px);width:44px;height:44px;padding:0;border:0;background:none;clip-path:none;text-shadow:none;opacity:.25}
 #adminBtn:focus-visible{opacity:1}
 h1 img{filter:drop-shadow(1px 0 0 #6d2c48) drop-shadow(-1px 0 0 #6d2c48) drop-shadow(0 1px 0 #6d2c48) drop-shadow(0 -1px 0 #6d2c48) drop-shadow(0 0 4px #fe6d80) drop-shadow(0 0 12px #e6264c)}
+#dots{display:flex;gap:12px;justify-content:center;margin:10px 0 16px}
+#dots i{width:44px;height:52px;border:3px solid #fe6d80;background:#06283d;display:grid;place-items:center}
+#dots i.on::after{content:"";width:16px;height:16px;background:#fff;box-shadow:0 0 0 3px #000}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto}
+#pad button{min-height:58px;font-size:1.3rem}
+#topbar{display:flex;justify-content:flex-end;margin-bottom:8px}
+#topbar button{min-height:36px;padding:4px 14px;font-size:.8rem}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.head h2{margin:0}
+#metric{width:auto;min-height:34px;padding:2px 10px;font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
+<div id="topbar"><button id="profileBtn" hidden>Min profil</button></div>
 <h1><img alt="" src="data:image/png;base64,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" style="height:1.4em;vertical-align:-0.3em;margin-right:6px"> Lærlingenes Krillion-dykk</h1>
 <p id="msg" role="status">Dykker ned etter data …</p>
 
+<section id="auth" hidden>
+<h2 id="authTitle">Lag bruker</h2>
+<div class="row" id="modes"><button data-m="new" aria-pressed="true">Ny bruker</button><button data-m="login" aria-pressed="false">Logg inn</button></div>
+<label for="uname">Navn</label><input id="uname" maxlength="30" autocomplete="off">
+<label id="pinLabel">Velg en PIN på 4 siffer</label>
+<div id="dots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+<div id="pad"></div>
+</section>
+<section id="profile" hidden>
+<h2>Min profil</h2>
+<p>Navn: <b id="pname"></b></p>
+<label for="oldpin">Gammel PIN</label><input id="oldpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+<label for="newpin">Ny PIN (4 siffer)</label><input id="newpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+<label for="newpin2">Gjenta ny PIN</label><input id="newpin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+<button class="main" id="changepin">Endre PIN</button>
+<button class="main" id="pback">Tilbake</button>
+</section>
 <section id="entry" hidden>
 <h2>Før inn dagens score</h2>
-<label for="name">Navnet ditt</label><input id="name" maxlength="30" autocomplete="nickname">
+
 <label for="score">Dagens score (0–700)</label><input id="score" type="number" inputmode="numeric" min="0" max="700" step="1">
 <button class="main" id="save">Lagre og se topplisten</button>
 <button class="main" id="skip">Bare se topplisten</button>
 </section>
 
 <section id="board" hidden>
-<h2>Toppliste</h2>
+<div class="head"><h2>Toppliste</h2><select id="metric" aria-label="Vis poeng som"><option value="sum">Sum</option><option value="avg">Snitt per dag</option></select></div>
 <div class="row" id="periods"><button data-p="day" aria-pressed="true">I dag</button><button data-p="week" aria-pressed="false">Denne uka</button><button data-p="all" aria-pressed="false">Totalt</button></div>
 <ol id="list"></ol>
+<small id="seasonNote"></small>
 <button class="main" id="edit">Før inn eller endre dagens score</button>
+<button class="main" id="logout">Bytt bruker</button>
 </section>
 
 <section id="admin" hidden>
@@ -86,10 +116,20 @@ h1 img{filter:drop-shadow(1px 0 0 #6d2c48) drop-shadow(-1px 0 0 #6d2c48) drop-sh
 <label for="who">Lærling</label><select id="who"></select>
 <label for="aname">Navn</label><input id="aname" maxlength="30">
 <button class="main" id="rename">Lagre navn</button>
+<label for="apin">Ny PIN (4 siffer)</label><input id="apin" inputmode="numeric" maxlength="4" autocomplete="off">
+<button class="main" id="asetpin">Sett ny PIN</button>
 <label for="adate">Dato</label><input id="adate" type="date">
 <label for="ascore">Score (0–700)</label><input id="ascore" type="number" min="0" max="700">
 <button class="main" id="aset">Lagre score</button>
 <div class="row" style="margin:12px 0 0"><button id="adel">Slett score for datoen</button><button id="aremove">Slett lærlingen</button></div>
+<label for="aseason">Totalt teller fra dato</label><input id="aseason" type="date">
+<div class="row" style="margin:10px 0 0"><button id="asaveseason">Lagre startdato</button><button id="aclearseason">Tell alle dager</button></div>
+<label for="aimport">Sikkerhetskopi</label>
+<button class="main" id="aexport" style="margin-top:4px">Eksporter poeng (CSV)</button>
+<input id="aimport" type="file" accept=".csv,text/csv" style="margin-top:10px">
+<label for="imode">Ved import</label>
+<select id="imode"><option value="replace">Erstatt poengene til lærlingene i filen</option><option value="merge">Bare legg til og oppdater</option></select>
+<button class="main" id="adoimport" hidden>Importer</button>
 <button class="main" id="back">Tilbake til topplisten</button>
 </section>
 <section id="login" hidden>
@@ -103,8 +143,8 @@ h1 img{filter:drop-shadow(1px 0 0 #6d2c48) drop-shadow(-1px 0 0 #6d2c48) drop-sh
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import{getAuth,initializeAuth,inMemoryPersistence,signInAnonymously,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import{getFirestore,collection,doc as fdoc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import{getAuth,initializeAuth,inMemoryPersistence,signInAnonymously,signOut,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import{getFirestore,collection,doc as fdoc,setDoc,getDoc,getDocs,query,where,writeBatch,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // LIM INN DIN EGEN KONFIGURASJON FRA FIREBASE HER
 const config={apiKey:"AIzaSyBtmFxfjC0nb78EDFbss5K-wKETI1tY-Ks",authDomain:"laerlingenes-krillion.firebaseapp.com",projectId:"laerlingenes-krillion",appId:"1:442536844603:web:49649314fd365c9472ab1e"};
@@ -115,25 +155,28 @@ const today=()=>iso(new Date());
 const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
 const valid=v=>v!==""&&Number.isInteger(+v)&&+v>=0&&+v<=700;
 const say=t=>{$("msg").textContent=t};
-let db,me,players={},period="day",loaded=false;
+let db,me,players={},period="day",metric="sum",season="",loaded=false;
 
-function show(v){for(const s of["entry","board","admin","login"])$(s).hidden=s!==v;$("name").hidden=document.querySelector("[for=name]").hidden=!!players[me];say("")}
+function show(v){for(const s of["auth","entry","board","admin","login","profile"])$(s).hidden=s!==v;$("profileBtn").hidden=!me||!["board","entry","profile"].includes(v);say("")}
+const fmtDate=d=>new Date(d+"T00:00").toLocaleDateString("nb-NO",{day:"numeric",month:"long"});
 function board(){
   const rows=Object.entries(players).map(([id,p])=>{
-    const days=Object.entries(p.scores||{}).filter(([d])=>period==="all"||(period==="day"?d===today():d>=monday()&&d<=today()));
-    return{id,name:p.name,n:days.length,sum:days.reduce((a,[,s])=>a+(+s||0),0)};
-  }).filter(r=>r.n).sort((a,b)=>b.sum-a.sum);
-  const top=Math.max(1,...rows.map(r=>r.sum));
+    const days=Object.entries(p.scores||{}).filter(([d])=>period==="all"?(!season||d>=season):period==="day"?d===today():d>=monday()&&d<=today());
+    const sum=days.reduce((a,[,s])=>a+(+s||0),0);
+    return{id,name:p.name,n:days.length,sum,val:metric==="avg"&&days.length?Math.round(sum/days.length):sum};
+  }).filter(r=>r.n).sort((a,b)=>b.val-a.val);
+  const top=Math.max(1,...rows.map(r=>r.val));
   $("list").replaceChildren(...rows.map(r=>{
     const li=document.createElement("li");if(r.id===me)li.className="me";
     li.innerHTML='<div class="line"><b class="big"></b><b></b><b class="big"></b></div><div class="track"><div class="fill"></div></div><small></small>';
-    const rank=rows.findIndex(x=>x.sum===r.sum)+1,b=li.querySelectorAll("b");
-    b[0].textContent=rank<4?"🦐":rank+".";if(rank<4){const i=new Image();i.src=document.querySelector("h1 img").src;i.alt=rank+". plass";b[0].className="medal m"+rank;b[0].replaceChildren(i)}b[1].textContent=r.name;b[2].textContent=r.sum;
-    li.querySelector(".fill").style.width=100*r.sum/top+"%";
-    li.querySelector("small").textContent="-"+(r.sum*10).toLocaleString("en-US")+"m"+(period==="day"?"":", "+r.n+(r.n===1?" dag":" dager"));
+    const rank=rows.findIndex(x=>x.val===r.val)+1,b=li.querySelectorAll("b");
+    b[0].textContent=rank<4?"🦐":rank+".";if(rank<4){const i=new Image();i.src=document.querySelector("h1 img").src;i.alt=rank+". plass";b[0].className="medal m"+rank;b[0].replaceChildren(i)}b[1].textContent=r.name;b[2].textContent=r.val;
+    li.querySelector(".fill").style.width=100*r.val/top+"%";
+    li.querySelector("small").textContent="-"+(r.val*10).toLocaleString("en-US")+"m"+(metric==="avg"&&period!=="day"?" i snitt":"")+(period==="day"?"":", "+r.n+(r.n===1?" dag":" dager"));
     return li;
   }));
   if(!rows.length)$("list").textContent="Ingen har dykket ennå. Bli den første!";
+  $("seasonNote").textContent=period==="all"&&season?"Totalt teller fra "+fmtDate(season)+".":"";
 }
 function fillAdmin(keep){
   const sel=$("who"),old=sel.value;
@@ -149,64 +192,278 @@ async function write(fn,ok){
 const doc=id=>db.doc("players/"+id);
 
 $("save").onclick=async()=>{
-  const name=$("name").value.trim(),v=$("score").value;
-  if(!name)return say("Skriv inn navnet ditt.");
+  const v=$("score").value;
   if(!valid(v))return say("Score må være et helt tall fra 0 til 700.");
   $("save").disabled=true;
   const scores={...players[me]?.scores,[today()]:+v};
-  if(await write(()=>doc(me).set({name,scores}),"")){players[me]={name,scores};board();show("board")}
+  const next={...players[me],scores};
+  if(await write(()=>doc(me).set(next),"")){players[me]=next;board();show("board")}
   $("save").disabled=false;
 };
 $("skip").onclick=()=>{board();show("board")};
-$("edit").onclick=()=>{$("name").value=players[me]?.name||"";$("score").value=players[me]?.scores?.[today()]??"";show("entry")};
+$("edit").onclick=()=>{$("score").value=players[me]?.scores?.[today()]??"";show("entry")};
+$("metric").onchange=()=>{metric=$("metric").value;board()};
 $("periods").onclick=e=>{const p=e.target.dataset.p;if(!p)return;period=p;for(const b of $("periods").children)b.setAttribute("aria-pressed",b.dataset.p===p);board()};
 let adminAuth,adminDb;
-const openAdmin=()=>{$("adate").value=today();fillAdmin();show("admin")};
+let adminSub=null,adminSub2=null;
+const openAdmin=()=>{
+  $("adate").value=today();fillAdmin();show("admin");$("aseason").value=season;
+  if(!adminSub)adminSub=adminDb.collection("players").onSnapshot(snap=>{
+    players=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));
+    board();if(!$("admin").hidden)fillAdmin(true);
+  },fail);
+  if(!adminSub2)adminSub2=adminDb.doc("settings/season").onSnapshot(sn=>{
+    season=sn.exists()?(sn.data().start||""):"";$("aseason").value=season;board();
+  },()=>{});
+};
 $("adminBtn").onclick=()=>{if(adminAuth)adminAuth.currentUser?openAdmin():show("login")};
 $("cancel").onclick=()=>show("board");
 $("dologin").onclick=async()=>{
   try{await signInWithEmailAndPassword(adminAuth,$("mail").value.trim(),$("pw").value);$("pw").value="";openAdmin()}
   catch(e){say("Feil e-post eller passord.")}
 };
-const wrap=fs=>({collection:p=>({onSnapshot:(f,e)=>onSnapshot(collection(fs,p),f,e)}),doc:p=>({set:v=>setDoc(fdoc(fs,p),v),delete:()=>deleteDoc(fdoc(fs,p))})});
+const wrap=fs=>({collection:p=>({onSnapshot:(f,e)=>onSnapshot(collection(fs,p),f,e)}),doc:p=>({set:v=>setDoc(fdoc(fs,p),v),delete:()=>deleteDoc(fdoc(fs,p)),onSnapshot:(f,e)=>onSnapshot(fdoc(fs,p),f,e)})});
 $("back").onclick=()=>show("board");
 $("who").onchange=$("adate").onchange=pick;
 function change(fn,ok){
   const id=$("who").value,p=players[id];if(!p)return say("Velg en lærling først.");
   const next={name:p.name,scores:{...p.scores}};
-  if(fn(next)!==false)write(()=>adminDb.doc("players/"+id).set(next),ok);
+  if(fn(next)!==false){next.nameKey=key(next.name);write(()=>adminDb.doc("players/"+id).set(next),ok)}
 }
-$("rename").onclick=()=>change(p=>{p.name=$("aname").value.trim();if(!p.name){say("Navnet kan ikke være tomt.");return false}},"Navnet er lagret.");
+$("rename").onclick=()=>change(p=>{
+  const n=$("aname").value.trim();
+  if(!n){say("Navnet kan ikke være tomt.");return false}
+  if(Object.entries(players).some(([i,q])=>i!==$("who").value&&key(q.name)===key(n))){say("Det navnet er allerede i bruk.");return false}
+  p.name=n;
+},"Navnet er lagret.");
+$("asetpin").onclick=()=>{
+  const id=$("who").value,p=players[id],v=$("apin").value;
+  if(!p)return say("Velg en lærling først.");
+  if(!/^[0-9]{4}$/.test(v))return say("PIN må være 4 siffer.");
+  pinHash(id,v).then(h=>write(async()=>{
+    await adminDb.doc("pins/"+id).set({h});
+    await adminDb.doc("players/"+id).set({...p,nameKey:key(p.name)});
+  },"Ny PIN er satt for "+p.name+". Poengene er beholdt.")).then(()=>{$("apin").value=""});
+};
 $("aset").onclick=()=>change(p=>{const v=$("ascore").value,d=$("adate").value;if(!d||!valid(v)){say("Velg dato og en score fra 0 til 700.");return false}p.scores[d]=+v},"Scoren er lagret.");
 $("adel").onclick=()=>change(p=>{delete p.scores[$("adate").value];$("ascore").value=""},"Scoren er slettet.");
+$("asaveseason").onclick=()=>{const v=$("aseason").value;if(!v)return say("Velg en dato først.");write(()=>adminDb.doc("settings/season").set({start:v}),"Totalt teller nå fra "+fmtDate(v)+".")};
+$("aclearseason").onclick=()=>write(()=>adminDb.doc("settings/season").set({start:""}),"Totalt teller nå alle dager.");
+
+const q=v=>{v=String(v);return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+$("aexport").onclick=()=>{
+  const rows=[["id","navn","dato","score"]];
+  for(const[id,p]of Object.entries(players)){
+    const e=Object.entries(p.scores||{}).sort();
+    if(!e.length)rows.push([id,p.name,"",""]);
+    for(const[d,sc]of e)rows.push([id,p.name,d,sc]);
+  }
+  const csv="\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="krillion-poeng-"+today()+".csv";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  say("Eksporterte "+(rows.length-1)+" rader.");
+};
+function parseCsv(t){
+  t=t.replace(/^\ufeff/,"");
+  const first=t.split(/\r?\n/)[0]||"";
+  const delim=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",";
+  const out=[];let row=[],cur="",inq=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(inq){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else inq=false}else cur+=c}
+    else if(c==='"')inq=true;
+    else if(c===delim){row.push(cur);cur=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cur);cur="";if(row.some(x=>x!==""))out.push(row);row=[]}
+    else cur+=c;
+  }
+  row.push(cur);if(row.some(x=>x!==""))out.push(row);
+  return out;
+}
+const normDate=v=>{
+  v=String(v).trim();let m;
+  if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+  if(m=v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/))return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+  return null;
+};
+let parsed=null;
+function plan(){
+  const mode=$("imode").value,out=[];let a=0,c=0,r=0;
+  for(const g of parsed.groups){
+    const ex=players[g.id],old=ex?.scores||{};
+    const next=mode==="replace"?{...g.scores}:{...old,...g.scores};
+    for(const d of Object.keys(next))if(!(d in old))a++;else if(old[d]!==next[d])c++;
+    for(const d of Object.keys(old))if(!(d in next))r++;
+    out.push({id:g.id,name:ex?ex.name:g.name,scores:next,isNew:!ex});
+  }
+  return{out,a,c,r};
+}
+function preview(){
+  const p=plan(),nn=p.out.filter(x=>x.isNew).length;
+  $("adoimport").hidden=false;
+  say("Fant "+parsed.groups.length+" lærlinger ("+nn+" nye) og "+parsed.points+" poeng"+(parsed.skipped?", "+parsed.skipped+" rader hoppet over":"")+". Endringer: "+p.a+" nye poeng, "+p.c+" endret, "+p.r+" fjernet. Trykk Importer for å lagre.");
+}
+$("aimport").onchange=async e=>{
+  parsed=null;$("adoimport").hidden=true;
+  const f=e.target.files[0];if(!f)return;
+  const rows=parseCsv(await f.text());
+  const head=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+  const col=n=>head.indexOf(n);
+  if(col("navn")<0||col("dato")<0||col("score")<0)return say("Filen må ha kolonnene id, navn, dato og score.");
+  const groups=new Map();let skipped=0,points=0;
+  for(const r of rows){
+    const name=(r[col("navn")]||"").trim();if(!name){skipped++;continue}
+    const id=col("id")>=0?(r[col("id")]||"").trim():"";
+    const gk=id||"n:"+key(name);
+    const g=groups.get(gk)||{id,name,scores:{}};groups.set(gk,g);
+    const ds=(r[col("dato")]||"").trim(),sc=(r[col("score")]||"").trim();
+    if(!ds&&!sc)continue;
+    const d=normDate(ds),v=Number(sc.replace(",","."));
+    if(!d||sc===""||!Number.isInteger(v)||v<0||v>700){skipped++;continue}
+    g.scores[d]=v;points++;
+  }
+  for(const g of groups.values()){
+    if(g.id&&players[g.id])continue;
+    const ex=Object.entries(players).find(([i,p])=>key(p.name)===key(g.name));
+    g.id=ex?ex[0]:(g.id||crypto.randomUUID().replace(/-/g,"").slice(0,20));
+  }
+  parsed={groups:[...groups.values()],points,skipped};
+  preview();
+};
+$("imode").onchange=()=>{if(parsed)preview()};
+$("adoimport").onclick=async()=>{
+  if(!parsed)return;
+  const list=plan().out;parsed=null;$("adoimport").hidden=true;
+  if(await write(async()=>{
+    for(const g of list)await adminDb.doc("players/"+g.id).set({name:g.name,nameKey:key(g.name),scores:g.scores});
+  },"Importerte "+list.length+" lærlinger."+(list.some(x=>x.isNew)?" Nye lærlinger trenger en PIN: velg dem og trykk «Sett ny PIN».":"")))$("aimport").value="";
+};
+
+$("profileBtn").onclick=()=>{
+  $("pname").textContent=players[me]?.name||"";
+  for(const i of["oldpin","newpin","newpin2"])$(i).value="";
+  show("profile");
+};
+$("pback").onclick=()=>show("board");
+$("changepin").onclick=async()=>{
+  const o=$("oldpin").value,n=$("newpin").value,n2=$("newpin2").value;
+  if(!/^[0-9]{4}$/.test(o)||!/^[0-9]{4}$/.test(n))return say("PIN må være 4 siffer.");
+  if(n!==n2)return say("De nye PIN-ene er ikke like.");
+  if(n===o)return say("Den nye PIN-en må være en annen enn den gamle.");
+  $("changepin").disabled=true;
+  try{
+    const ref=fdoc(fs,"sessions/"+auth.currentUser.uid),cur=(await getDoc(ref)).data();
+    if(!cur||await pinHash(me,o)!==cur.h){say("Gammel PIN er feil.");return}
+    const h=await pinHash(me,n),bt=writeBatch(fs);
+    bt.set(fdoc(fs,"pins/"+me),{h});
+    bt.set(ref,{pid:me,h});
+    await bt.commit();
+    show("board");say("PIN er endret.");
+    for(const i of["oldpin","newpin","newpin2"])$(i).value="";
+  }catch(e){say("Det ble ikke lagret"+(e.code?" ("+e.code+")":"")+". Prøv igjen.")}
+  finally{$("changepin").disabled=false}
+};
 let armed;
 $("aremove").onclick=()=>{
   const id=$("who").value;if(!id)return;
   const b=$("aremove");
   if(armed!==id){armed=id;b.textContent="Trykk igjen for å slette";setTimeout(()=>{armed=null;b.textContent="Slett lærlingen"},4000);return}
-  armed=null;b.textContent="Slett lærlingen";write(()=>adminDb.doc("players/"+id).delete(),"Lærlingen er slettet.");
+  armed=null;b.textContent="Slett lærlingen";write(async()=>{await adminDb.doc("players/"+id).delete();await adminDb.doc("pins/"+id).delete()},"Lærlingen er slettet.");
+};
+
+let mode="new",pin="",busy=false,unsub=null,unsub2=null,auth,fs;
+const fail=e=>say("Får ikke kontakt med poengtavla. Sjekk nettet og Firebase-oppsettet."+(e&&e.code?" ("+e.code+")":""));
+const drawPin=()=>[...$("dots").children].forEach((d,i)=>d.className=i<pin.length?"on":"");
+const hex=buf=>[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const sha=async t=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)));
+const pinHash=(pid,p)=>sha(pid+":"+p);
+const key=n=>String(n).toLowerCase().replace(/\s+/g," ").trim();
+function setMode(m){
+  mode=m;pin="";drawPin();
+  for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m===m);
+  $("authTitle").textContent=m==="new"?"Lag bruker":"Logg inn";
+  $("pinLabel").textContent=m==="new"?"Velg en PIN på 4 siffer":"Skriv inn PIN-en din";
+  say("");
+}
+function press(k){
+  if(busy)return;
+  if(k==="del")pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  drawPin();
+  if(pin.length===4)submitPin();
+}
+async function submitPin(){
+  const name=$("uname").value.trim();
+  if(name.length<2){say("Skriv inn navnet ditt først.");pin="";drawPin();return}
+  busy=true;say("Et øyeblikk …");
+  try{
+    if(!auth.currentUser)await signInAnonymously(auth);
+    const uid=auth.currentUser.uid,k=key(name);
+    const found=await getDocs(query(collection(fs,"players"),where("nameKey","==",k)));
+    if(mode==="new"){
+      if(!found.empty)throw{code:"name-taken"};
+      const pid=crypto.randomUUID().replace(/-/g,"").slice(0,20),h=await pinHash(pid,pin);
+      const bt=writeBatch(fs);
+      bt.set(fdoc(fs,"pins/"+pid),{h});
+      bt.set(fdoc(fs,"players/"+pid),{name,nameKey:k,scores:{}});
+      bt.set(fdoc(fs,"sessions/"+uid),{pid,h});
+      await bt.commit();me=pid;
+    }else{
+      if(found.empty)throw{code:"bad-login"};
+      const pid=found.docs[0].id,h=await pinHash(pid,pin);
+      try{await setDoc(fdoc(fs,"sessions/"+uid),{pid,h})}catch(e){throw{code:"bad-login"}}
+      me=pid;
+    }
+    start();
+  }catch(e){
+    const m={"name-taken":"Det navnet er tatt. Velg et annet navn, eller trykk Logg inn.","bad-login":"Feil navn eller PIN."}[e.code];
+    say(m||"Det gikk ikke. Prøv igjen"+(e.code?" ("+e.code+")":"")+".");
+    pin="";drawPin();
+  }
+  busy=false;
+}
+function start(){
+  loaded=false;players={};pin="";drawPin();
+  unsub2=db.doc("settings/season").onSnapshot(sn=>{season=sn.exists()?(sn.data().start||""):"";board()},()=>{});
+  unsub=onSnapshot(collection(fs,"players"),snap=>{
+    players=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));
+    board();if(!$("admin").hidden)fillAdmin(true);
+    if(!loaded){loaded=true;show(players[me]?.scores?.[today()]!=null?"board":"entry")}
+  },fail);
+}
+$("pad").replaceChildren(...["1","2","3","4","5","6","7","8","9","","0","del"].map(k=>{
+  if(!k)return document.createElement("span");
+  const b=document.createElement("button");b.textContent=k==="del"?"⌫":k;b.setAttribute("aria-label",k==="del"?"Slett siffer":k);b.onclick=()=>press(k);return b;
+}));
+$("modes").onclick=e=>{if(e.target.dataset.m)setMode(e.target.dataset.m)};
+document.addEventListener("keydown",e=>{
+  if($("auth").hidden||e.target.tagName==="INPUT")return;
+  if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("del");
+});
+$("logout").onclick=async()=>{
+  if(unsub)unsub();unsub=null;if(unsub2)unsub2();unsub2=null;
+  try{await deleteDoc(fdoc(fs,"sessions/"+auth.currentUser.uid))}catch(e){}
+  await signOut(auth);me=null;players={};setMode("login");$("uname").value="";show("auth");
 };
 
 (async()=>{
-  const fail=()=>say("Får ikke kontakt med poengtavla. Sjekk nettet og Firebase-oppsettet.");
   if(config.apiKey==="LIM_INN")return say("Firebase er ikke satt opp ennå.");
   try{
-    const app=initializeApp(config),admin=initializeApp(config,"admin"),auth=getAuth(app);
+    const app=initializeApp(config),admin=initializeApp(config,"admin");
+    auth=getAuth(app);
     await auth.authStateReady();
-    me=(auth.currentUser||(await signInAnonymously(auth)).user).uid;
-    db=wrap(getFirestore(app));
+    if(auth.currentUser&&!auth.currentUser.isAnonymous)await signOut(auth);
+    fs=getFirestore(app);db=wrap(fs);
     adminAuth=initializeAuth(admin,{persistence:inMemoryPersistence});
     adminDb=wrap(getFirestore(admin));
-  }catch(e){return fail()}
-  db.collection("players").onSnapshot(snap=>{
-    players=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));
-    board();if(!$("admin").hidden)fillAdmin(true);
-    if(!loaded){
-      loaded=true;
-      $("name").value=players[me]?.name||"";
-      show(players[me]?.scores?.[today()]!=null?"board":"entry");
-    }
-  },fail);
+  }catch(e){return fail(e)}
+  if(auth.currentUser){
+    try{
+      const ref=fdoc(fs,"sessions/"+auth.currentUser.uid),sn=await getDoc(ref);
+      if(sn.exists()){const d=sn.data();await setDoc(ref,{pid:d.pid,h:d.h});me=d.pid;return start()}
+    }catch(e){}
+  }
+  setMode("new");show("auth");
 })();
 </script>
 </body>
